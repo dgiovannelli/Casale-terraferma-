@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../data/project';
+---
+<Layout title="Il progetto" active="progetto">
+  <div class="shell page-intro"><p class="eyebrow">Terraferma · Il progetto</p><h1>Casa, materia, paesaggio.</h1><p class="lead">Recuperare il carattere rurale dell'edificio e organizzare gli ambienti con una logica semplice, continua e funzionale.</p></div>
+  <div class="shell section-tight"><figure class="wide-image"><img src={url('images/casale.jpg')} alt="Render di studio dell'esterno del casale"/><figcaption>Render di studio: riferimento per materiali e atmosfera. Le configurazioni raffigurate sono indicative.</figcaption></figure></div>
+  <section class="shell section"><div class="section-head"><div><p class="eyebrow">Organizzazione generale</p><h2>Tre corpi, due livelli.</h2></div></div>
+    <div class="plan-grid">
+      <article class="plan-card"><h3>Piano terra</h3><div class="building-grid" aria-label="Schema dei tre corpi al piano terra"><a href={url('ambienti/?zona=Corpi+laterali')}>Corpo laterale</a><a href={url('ambienti/?zona=Corpo+centrale')}>Corpo centrale</a><a href={url('ambienti/?zona=Corpi+laterali')}>Corpo laterale</a></div><p>Ambienti di vita, servizi e collegamenti. Coordinare quote, materiali e impianti.</p><a class="text-link" href={url('ambienti/?zona=Piano+terra')}>Scelte del piano terra</a></article>
+      <article class="plan-card"><h3>Primo piano</h3><div class="building-grid" aria-label="Schema dei tre corpi al primo piano"><a href={url('ambienti/?zona=Corpi+laterali')}>Corpo laterale</a><a href={url('ambienti/?zona=Corpo+centrale')}>Corpo centrale</a><a href={url('ambienti/?zona=Corpi+laterali')}>Corpo laterale</a></div><p>Ambienti e servizi del livello superiore. Coordinare divisori, pavimenti e impianti.</p><a class="text-link" href={url('ambienti/?zona=Primo+piano')}>Scelte del primo piano</a></article>
+    </div>
+    <p class="small">Schemi di navigazione per zone, non in scala e non planimetrie esecutive. Le tavole di progetto per la consultazione saranno aggiunte quando disponibili in revisione pubblicabile.</p>
+  </section>
+  <section class="shell section"><div class="section-head"><div><p class="eyebrow">Principi</p><h2>Filosofia costruttiva.</h2></div></div><div class="principle-cards">
+    <article><h3>Materiali naturali</h3><p>Calce, legno, laterizio e superfici minerali. Preferire finiture che conservino consistenza e carattere della materia.</p></article>
+    <article><h3>Poche stratificazioni</h3><p>Minimizzare il cartongesso e le finiture superflue; usare muratura dove coerente con struttura e funzione.</p></article>
+    <article><h3>Arredi integrati</h3><p>Elementi fissi in muratura e legno, coordinati con i dettagli e gli impianti.</p></article>
+    <article><h3>Durabilità e accessibilità</h3><p>Impianti accessibili dove appropriato, materiali riparabili e dettagli che facilitino manutenzione.</p></article>
+    <article><h3>Efficienza energetica</h3><p>Continuità dell'isolamento, radiante e integrazione di pompa di calore e fotovoltaico.</p></article>
+    <article><h3>Carattere rurale</h3><p>Dialogo fra involucro, luce e spazi aperti, senza imitazioni o decorazioni superflue.</p></article>
+  </div></section>
+  <section class="shell section last-section"><div class="project-callout"><figure><img src={url('images/paesaggio.jpg')} alt="Studio paesaggistico con verde, percorsi e corte" loading="lazy"/></figure><div><p class="eyebrow">Esterni</p><h2>Una casa nel verde.</h2><p>Studio indicativo dell'organizzazione degli spazi esterni. Le singole soluzioni verranno definite con il progetto paesaggistico.</p><a class="button" href={url('lavori/esterni/')}>Scelte degli esterni</a></div></div></section>
+</Layout>

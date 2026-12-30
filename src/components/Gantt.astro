@@ -1,0 +1,20 @@
+---
+import { project, url } from '../data/project';
+const months = Array.from({length:12},(_,i)=>i+1);
+---
+<div class="gantt-wrap">
+  <div class="gantt-info"><span>Ipotesi di sequenza · 12 mesi dall'avvio</span><span>Le barre aprono le schede delle lavorazioni</span></div>
+  <div class="gantt-scroll" tabindex="0" role="region" aria-label="Cronoprogramma, scorribile orizzontalmente">
+    <div class="gantt">
+      <div class="gantt-row month-row"><span>Macroarea</span><div class="months">{months.map(m=><span>M{m}</span>)}</div></div>
+      {project.areas.map(area=><div class="gantt-row">
+        <a class="gantt-label" href={url('lavori/'+area.id+'/')}><span class="dot" style={'background:'+area.color}></span>{area.title}</a>
+        <div class="gantt-track">
+          {months.map(m=><span class="gantt-cell" aria-hidden="true"></span>)}
+          <a class="gantt-bar" style={'--bar-color:'+area.color+';grid-column:'+area.start+'/'+(area.end+1)} href={url('lavori/'+area.id+'/')} aria-label={area.title+', mesi '+area.start+'–'+area.end} title={area.title+' · mesi '+area.start+'–'+area.end}>{area.start}–{area.end}</a>
+        </div>
+      </div>)}
+    </div>
+  </div>
+  <p class="small gantt-note">Durate e sovrapposizioni sono ipotesi relative, da concordare con la direzione lavori. Non sono date di cantiere confermate.</p>
+</div>

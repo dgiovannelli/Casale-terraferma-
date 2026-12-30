@@ -1,0 +1,39 @@
+---
+import { project, url } from '../data/project';
+import '../styles/global.css';
+const { title = 'Terraferma', description = 'Manuale architettonico e operativo di costruzione', active = '' } = Astro.props;
+const nav = [
+  ['Home', '', 'home'], ['Progetto','progetto/','progetto'], ['Lavorazioni','lavori/','lavori'],
+  ['Ambienti','ambienti/','ambienti'], ['Decisioni','decisioni/','decisioni'],
+];
+---
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#f6f3eb" />
+  <title>{title === 'Terraferma' ? title : title + ' · Terraferma'}</title>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href={url()} aria-label="Terraferma, home"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>TERRAFERMA<small>Manuale di progetto</small></span></a>
+      <nav aria-label="Navigazione principale" class="main-nav">
+        {nav.map(([label, path, key]) => <a href={url(path)} aria-current={active === key ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <span class="edition">Edizione {project.version}</span>
+    </div>
+  </header>
+  <main id="contenuto"><slot /></main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>TERRAFERMA</strong><p>Materia, luce e paesaggio.</p></div>
+      <div><span>Manuale di progetto · v{project.version}</span><p>Revisione del {new Date(project.revision+'T12:00:00Z').toLocaleDateString('it-IT')}</p></div>
+      <p class="footer-note">Riferimenti di progetto e scelte da coordinare. Gli elaborati esecutivi validati e le indicazioni della direzione lavori restano il riferimento per l'esecuzione.</p>
+    </div>
+  </footer>
+</body>
+</html>

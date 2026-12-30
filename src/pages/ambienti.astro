@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DecisionCard from '../components/DecisionCard.astro';
+import Filters from '../components/Filters.astro';
+import { decisions, url } from '../data/project';
+---
+<Layout title="Ambienti" active="ambienti">
+  <div class="shell page-intro"><p class="eyebrow">Navigazione trasversale</p><h1>Ambienti.</h1><p class="lead">Le decisioni viste dalla prospettiva del luogo in cui saranno realizzate. Filtra per zona e apri la scheda della macroarea.</p></div>
+  <section class="shell section-tight">
+    <div class="zone-shortcuts">{['Piano terra','Primo piano','Corpo centrale','Corpi laterali','Cucina','Bagni','Soggiorno','Camere','Esterni'].map(z=><a href={url('ambienti/?'+new URLSearchParams({zona:z}))}>{z}</a>)}</div>
+    <Filters/><div class="decision-grid">{decisions.map(d=><DecisionCard decision={d} area={d.area} compact={true}/>)}</div>
+  </section>
+</Layout>

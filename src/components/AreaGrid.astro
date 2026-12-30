@@ -1,0 +1,9 @@
+---
+import { project, url } from '../data/project';
+---
+<div class="area-grid">
+  {project.areas.map(area=><a class="area-tile" href={url('lavori/'+area.id+'/')} style={'--area-color:'+area.color}>
+    <span class="tile-meta"><span class="dot" style={'background:'+area.color}></span> {area.decisions.length} schede</span>
+    <h3>{area.title}</h3><p>{area.summary}</p><span class="tile-link">Consulta le schede</span>
+  </a>)}
+</div>

@@ -1,0 +1,16 @@
+{
+  "name": "casale-terraferma",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "astro": "5.18.2",
+    "yaml": "2.9.1"
+  },
+  "private": true
+}
