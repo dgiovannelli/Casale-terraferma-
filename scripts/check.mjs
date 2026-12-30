@@ -5,8 +5,14 @@ import YAML from 'yaml';
 const p=YAML.parse(fs.readFileSync('src/data/project.yaml','utf8'));
 assert.equal(p.areas.length,8);
 const ids=new Set();
+const phaseIds=new Set();
 for(const a of p.areas){
- assert(a.start>=1&&a.end<=12&&a.end>=a.start);
+ assert(Array.isArray(a.phases));
+ for(const phase of a.phases){
+  assert(phase.id&&phase.title&&phase.status&&!phaseIds.has(phase.id));phaseIds.add(phase.id);
+  assert(Number.isInteger(phase.start)&&Number.isInteger(phase.end)&&phase.start>=1&&phase.end>=phase.start);
+  if(phase.progress!==undefined)assert(typeof phase.progress==='number'&&phase.progress>=0&&phase.progress<=100);
+ }
  assert(fs.existsSync('dist/lavori/'+a.id+'/index.html'));
  for(const d of a.decisions){
   assert(!ids.has(d.id),'Codice duplicato: '+d.id);ids.add(d.id);
