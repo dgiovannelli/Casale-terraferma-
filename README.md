@@ -19,7 +19,9 @@ La configurazione segue il nome del repository GitHub (anche in caso di rinomina
 - `public/images/`: sole immagini selezionate e pubblicabili. Usare didascalie che distinguano studi estetici e tavole validate.
 - `src/pages/progetto.astro`: progetto generale e principi architettonici.
 
-Per cambiare le date relative, modificare `start` e `end` (mesi 1–12, estremi inclusi). Le barre navigano alla macroarea corrispondente. Non trattare la sequenza indicativa come cronoprogramma esecutivo.
+Il master operativo privato su Drive è la fonte per macroaree, scelte e cronoprogramma. Per una revisione, leggere le tre tab Progetto, Scelte, Gantt dalla riga 5 (intestazioni incluse), salvare temporaneamente fuori dal repository un JSON con le rispettive matrici di righe e lanciare `node scripts/sync-master.mjs /percorso/privato.json AAAA-MM-GG [versione]`. Il file sorgente non deve essere committato. Il comando rispetta il campo Pubblica e ricostruisce solo i campi pubblici esplicitamente previsti. Controllare il diff prima di pubblicare: il filtro non sostituisce la revisione editoriale. Le pagine generali e gli elaborati selezionati si aggiornano a parte: la tab Documenti è un indice privato, mai importato automaticamente.
+
+Ogni fase del Gantt ha un ID stabile, macroarea, titolo, mese iniziale e durata intera, stato e avanzamento opzionale (0–100). Il mese finale è inclusivo. Una macroarea può avere fasi disgiunte o sovrapposte, rappresentate con lo stesso colore; il grafico si estende oltre 12 mesi se necessario. Le barre navigano alla macroarea. Il cronoprogramma rimane indicativo fino alla validazione della direzione lavori.
 
 ### Stati e revisione
 
