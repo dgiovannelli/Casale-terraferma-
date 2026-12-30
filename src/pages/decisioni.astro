@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DecisionCard from '../components/DecisionCard.astro';
+import Filters from '../components/Filters.astro';
+import { decisions } from '../data/project';
+---
+<Layout title="Decisioni" active="decisioni">
+  <div class="shell page-intro"><p class="eyebrow">Registro operativo</p><h1>Decisioni.</h1><p class="lead">Una scheda con codice stabile per ogni scelta. Gli indirizzi condivisi esprimono le preferenze progettuali; la validazione tecnica avviene separatamente.</p></div>
+  <section class="shell section-tight">
+    <div class="status-legend"><div><span class="status shared">Indirizzo condiviso</span><p>Preferenza di progetto da tradurre in specifiche.</p></div><div><span class="status review">Da validare</span><p>Richiede riscontro tecnico.</p></div><div><span class="status open">Da decidere</span><p>Scelta o dettaglio ancora aperto.</p></div><div><span class="status approved">Approvato</span><p>Scelta formalmente confermata.</p></div><div><span class="status obsolete">Superato</span><p>Scheda archiviata, non applicabile.</p></div></div>
+    <Filters/><div class="decision-grid">{decisions.map(d=><DecisionCard decision={d} area={d.area} compact={true}/>)}</div>
+  </section>
+</Layout>

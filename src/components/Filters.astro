@@ -1,0 +1,44 @@
+---
+import { zones } from '../data/project';
+const { showStatus=true, zoneDefault=''}=Astro.props;
+---
+<div class="filters" data-filters>
+  <label>Ricerca<input type="search" data-filter-search placeholder="Materiale, scelta, codice…" /></label>
+  <label>Zona<select data-filter-zone><option value="">Tutte le zone</option>{zones.map(z=><option value={z} selected={zoneDefault===z}>{z}</option>)}</select></label>
+  {showStatus && <label>Stato<select data-filter-status><option value="">Tutti gli stati</option>{['Indirizzo condiviso','Da validare','Da decidere','Approvato','Superato'].map(s=><option>{s}</option>)}</select></label>}
+  <button type="button" class="text-button" data-reset>Azzera filtri</button>
+</div>
+<p class="result-count" data-count aria-live="polite"></p>
+<script>
+  const filters = document.querySelector<HTMLElement>('[data-filters]');
+  if (filters) {
+    const search=filters.querySelector<HTMLInputElement>('[data-filter-search]')!;
+    const zone=filters.querySelector<HTMLSelectElement>('[data-filter-zone]')!;
+    const status=filters.querySelector<HTMLSelectElement>('[data-filter-status]');
+    const count=document.querySelector<HTMLElement>('[data-count]')!;
+    const cards=[...document.querySelectorAll<HTMLElement>('[data-decision]')];
+    const aliases:Record<string,string[]>={'Piano terra':['Soggiorno','Cucina'],'Primo piano':['Camere']};
+    const normalize=(s:string)=>s.toLocaleLowerCase('it').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    function apply() {
+      let n=0;
+      for(const card of cards){
+        const zones:string[]=JSON.parse(card.dataset.zones||'[]');
+        const matchesZone=!zone.value || zones.includes(zone.value) || zones.includes('Intero edificio') || (aliases[zone.value]||[]).some(z=>zones.includes(z));
+        const visible=matchesZone && (!status?.value || card.dataset.status===status.value) && normalize(card.dataset.search||'').includes(normalize(search.value.trim()));
+        card.hidden=!visible;if(visible)n++;
+      }
+      count.textContent=n===1?'1 scheda trovata':n+' schede trovate';
+      const params=new URLSearchParams(location.search);
+      ['zona','stato','q'].forEach(k=>params.delete(k));
+      if(zone.value)params.set('zona',zone.value);if(status?.value)params.set('stato',status.value);if(search.value)params.set('q',search.value);
+      history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash);
+    }
+    const p=new URLSearchParams(location.search);
+    if(p.has('zona') && [...zone.options].some(o=>o.value===p.get('zona')))zone.value=p.get('zona')!;
+    if(status && p.has('stato') && [...status.options].some(o=>o.value===p.get('stato')))status.value=p.get('stato')!;
+    if(p.has('q'))search.value=p.get('q')!;
+    filters.addEventListener('input',apply); filters.addEventListener('change',apply);
+    filters.querySelector('[data-reset]')?.addEventListener('click',()=>{search.value='';zone.value='';if(status)status.value='';apply();search.focus();});
+    apply();
+  }
+</script>

@@ -1,0 +1,10 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AreaGrid from '../../components/AreaGrid.astro';
+import Gantt from '../../components/Gantt.astro';
+---
+<Layout title="Lavorazioni" active="lavori">
+  <div class="shell page-intro"><p class="eyebrow">Manuale di costruzione</p><h1>Lavorazioni.</h1><p class="lead">Otto macroaree, ognuna con le scelte, le specifiche indicative e i dettagli da definire.</p></div>
+  <section class="shell section-tight"><AreaGrid /></section>
+  <section class="timeline-section"><div class="shell section"><h2>Cronoprogramma.</h2><Gantt /></div></section>
+</Layout>

@@ -1,0 +1,20 @@
+---
+import { url, statusClass, type Decision } from '../data/project';
+const { decision: d, area, compact = false } = Astro.props;
+---
+<article class="decision-card" id={d.id} data-decision data-status={d.status} data-zones={JSON.stringify(d.zones)} data-search={[d.id,d.title,d.intent,d.details,d.open,d.material,...d.zones,area?.title].filter(Boolean).join(' ').toLowerCase()} style={'--area-color:' + (area?.color || '#788D79')}>
+  <div class="decision-top"><span class="code">{d.id}</span><span class={'status '+statusClass(d.status)}>{d.status}</span></div>
+  <h3>{compact ? <a href={url('lavori/'+area.id+'/#'+d.id)}>{d.title}</a> : d.title}</h3>
+  <p>{d.intent}</p>
+  {!compact && <>
+    {d.image && <figure class="decision-image"><img src={url('images/'+d.image)} alt={d.title+' — riferimento estetico'} loading="lazy" /><figcaption>Riferimento progettuale, non elaborato esecutivo.</figcaption></figure>}
+    <dl class="spec">
+      {d.material && <div><dt>Materiale</dt><dd>{d.swatch && <span class="swatch" style={'background:'+d.swatch} aria-hidden="true"></span>}{d.material}</dd></div>}
+      <div><dt>Indicazioni</dt><dd>{d.details}</dd></div>
+      <div><dt>Da definire</dt><dd>{d.open}</dd></div>
+    </dl>
+    {d.links?.length > 0 && <ul class="product-links">{d.links.map(link=><li><a href={link.url}>{link.label}</a></li>)}</ul>}
+  </>}
+  <div class="tags">{d.zones.map(z=><span>{z}</span>)}</div>
+  {compact && <p class="small"><strong>Da definire:</strong> {d.open}</p>}
+</article>
