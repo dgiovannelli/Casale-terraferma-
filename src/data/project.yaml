@@ -1,25 +1,32 @@
-version: "0.1"
-revision: "2026-12-30"
+version: "0.2"
+revision: 2026-12-30
 title: Terraferma
 areas:
   - id: preparazione
     title: Demolizioni e preparazione
     color: "#8C7666"
     summary: Rilievo, adeguamento e apertura del cantiere.
-    start: 1
-    end: 2
     prerequisites: Validazione del progetto e organizzazione del cantiere.
+    phases:
+      - id: PREPARAZIONE-F01
+        title: Demolizioni e preparazione
+        start: 1
+        end: 2
+        status: Indicativo
     decisions:
       - id: PRE-01
         title: Preparazione del cantiere
-        zones: [Corpo centrale, Corpi laterali]
+        zones:
+          - Corpo centrale
+          - Corpi laterali
         status: Da validare
         intent: Organizzare le demolizioni selettive e salvaguardare gli elementi da conservare.
         details: Definire sequenza e modalità di smaltimento con la direzione lavori.
         open: Piano delle opere preliminari e protezioni.
       - id: PRE-02
         title: Rilievo e coordinamento
-        zones: [Intero edificio]
+        zones:
+          - Intero edificio
         status: Da validare
         intent: Coordinare le quote del rilievo con tutti gli elaborati disciplinari.
         details: Verificare che gli elaborati architettonici, strutturali e impiantistici abbiano la medesima revisione di riferimento.
@@ -28,27 +35,37 @@ areas:
     title: Fondazioni e strutture
     color: "#A2674F"
     summary: Opere strutturali, fondazioni, solai e sottofondi.
-    start: 2
-    end: 5
     prerequisites: Rilievo e progetto strutturale.
+    phases:
+      - id: STRUTTURE-F01
+        title: Fondazioni e strutture
+        start: 2
+        end: 5
+        status: Indicativo
     decisions:
       - id: STR-01
         title: Fondazioni e strutture dei corpi laterali
-        zones: [Corpi laterali]
+        zones:
+          - Corpi laterali
         status: Da validare
         intent: Realizzare le opere in cemento armato secondo progetto strutturale.
         details: Fondazioni, collegamenti e nodi da dettagliare negli elaborati dello strutturista.
         open: Sequenza esecutiva e dettagli approvati.
       - id: STR-02
         title: Sottofondo del corpo centrale
-        zones: [Corpo centrale, Piano terra]
+        zones:
+          - Corpo centrale
+          - Piano terra
         status: Da validare
         intent: Predisporre un pacchetto di pavimentazione coerente con isolamento e impianti.
         details: Coordinare quote finite, stratigrafia, umidità e radiante.
         open: Stratigrafia e spessori verificati.
       - id: STR-03
         title: Solai e collegamenti verticali
-        zones: [Corpo centrale, Corpi laterali, Primo piano]
+        zones:
+          - Corpo centrale
+          - Corpi laterali
+          - Primo piano
         status: Da validare
         intent: Organizzare i due livelli con continuità dei piani.
         details: Quote e dettagli strutturali secondo elaborati applicabili; coordinare il vano scala.
@@ -57,20 +74,26 @@ areas:
     title: Coperture
     color: "#A78B54"
     summary: Tetto in legno, isolamento e manto in coppi.
-    start: 4
-    end: 6
     prerequisites: Completamento delle strutture di appoggio.
+    phases:
+      - id: COPERTURE-F01
+        title: Coperture
+        start: 4
+        end: 6
+        status: Indicativo
     decisions:
       - id: COP-01
         title: Tetto in legno
-        zones: [Intero edificio]
+        zones:
+          - Intero edificio
         status: Indirizzo condiviso
         intent: Valorizzare il legno come materiale costruttivo.
         details: Travi in abete lamellare; pacchetto completo di isolamento, impermeabilizzazione e coppi.
         open: Verificare stratigrafia, pendenze, ventilazione e finitura del legno.
       - id: COP-02
         title: Lattonerie e raccordi
-        zones: [Intero edificio]
+        zones:
+          - Intero edificio
         status: Da decidere
         intent: Integrare gronde, pluviali e raccordi nel disegno dell'involucro.
         details: Coordinare con cappotto, serramenti e sistema fotovoltaico.
@@ -79,29 +102,36 @@ areas:
     title: Involucro e serramenti
     color: "#788D79"
     summary: Tamponature, cappotto, finitura minerale e finestre.
-    start: 5
-    end: 8
     prerequisites: Strutture e nodi principali verificati.
+    phases:
+      - id: INVOLUCRO-F01
+        title: Involucro e serramenti
+        start: 5
+        end: 8
+        status: Indicativo
     decisions:
       - id: INV-01
         title: Cappotto esterno continuo
-        zones: [Intero edificio]
+        zones:
+          - Intero edificio
         status: Indirizzo condiviso
         intent: Privilegiare un unico isolamento esterno continuo.
         details: Risolvere ponti termici, raccordi finestra, zoccolo e copertura con il sistema scelto.
         open: Prodotto, spessore e verifica termoigrometrica.
       - id: INV-02
         title: Finitura minerale delle facciate
-        zones: [Intero edificio]
+        zones:
+          - Intero edificio
         status: Indirizzo condiviso
         intent: Avorio caldo, superficie minerale materica, aspetto leggermente irregolare.
         details: Finitura ai silicati, granulometria indicativa 2–2,5 mm; colore in massa; frattazzatura non uniforme. Evitare tinteggiatura aggiuntiva se il sistema lo consente.
+        open: Confermare compatibilità ETICS e approvare campione fisico.
         material: Finitura minerale ai silicati
         swatch: "#E7DDC9"
-        open: Confermare compatibilità ETICS e approvare campione fisico.
       - id: INV-03
         title: Serramenti
-        zones: [Intero edificio]
+        zones:
+          - Intero edificio
         status: Da decidere
         intent: Coordinare prestazioni, colore e proporzioni delle aperture.
         details: Confrontare PVC e legno-alluminio; valutare posa, tenuta e raccordi al cappotto.
@@ -110,36 +140,47 @@ areas:
     title: Divisori e opere murarie
     color: "#B49A7B"
     summary: Laterizio, AAC e integrazione degli arredi.
-    start: 6
-    end: 8
     prerequisites: Quote, tracciamento e coordinamento impiantistico.
+    phases:
+      - id: MURATURE-F01
+        title: Divisori e opere murarie
+        start: 6
+        end: 8
+        status: Indicativo
     decisions:
       - id: MUR-01
         title: Divisori del piano terra
-        zones: [Piano terra]
+        zones:
+          - Piano terra
         status: Indirizzo condiviso
         intent: Preferire muratura tradizionale in laterizio.
         details: Limitare l'uso del cartongesso; definire spessori e prestazioni acustiche e di fissaggio.
-        material: Laterizio
         open: Abaco pareti e nodi.
+        material: Laterizio
       - id: MUR-02
         title: Divisori del primo piano
-        zones: [Primo piano]
+        zones:
+          - Primo piano
         status: Indirizzo condiviso
         intent: Valutare blocchi in calcestruzzo aerato autoclavato (AAC) per i divisori.
         details: Compatibilità con finitura a calce, carichi, fissaggi e prestazioni acustiche da verificare.
-        material: AAC
         open: Tipologia e spessore, indicazioni di posa.
+        material: AAC
       - id: MUR-03
         title: Arredi fissi in muratura
-        zones: [Cucina, Bagni, Camere]
+        zones:
+          - Cucina
+          - Bagni
+          - Camere
         status: Indirizzo condiviso
         intent: Integrare cucina, armadi e supporti dei lavabi nell'architettura.
         details: Valutare laterizio o AAC secondo funzione, impermeabilizzazione e fissaggi; coordinare piani in legno.
         open: Dimensioni e dettagli per ambiente.
       - id: MUR-04
         title: Scala e parapetti
-        zones: [Corpo centrale, Primo piano]
+        zones:
+          - Corpo centrale
+          - Primo piano
         status: Da decidere
         intent: Integrare la scala nell'insieme dei materiali.
         details: Verificare geometria, struttura, finiture e requisiti di sicurezza.
@@ -148,43 +189,60 @@ areas:
     title: Impianti
     color: "#587D94"
     summary: Elettrico, idrico, radiante e sistemi energetici.
-    start: 6
-    end: 9
     prerequisites: Tracciati e predisposizioni coordinati prima delle finiture.
+    phases:
+      - id: IMPIANTI-F01
+        title: Impianti
+        start: 6
+        end: 9
+        status: Indicativo
     decisions:
       - id: IMP-01
         title: Impianto elettrico a vista
-        zones: [Piano terra, Primo piano, Soggiorno, Cucina, Camere]
+        zones:
+          - Piano terra
+          - Primo piano
+          - Soggiorno
+          - Cucina
+          - Camere
         status: Indirizzo condiviso
         intent: Usare tubazioni a vista in PVC grigio, salvo locali con esigenze specifiche.
         details: Dorsali orizzontali in alto e discese verticali ordinate; coordinare fissaggi, scatole, punti luce e arredi. Nei bagni adottare soluzione conforme al progetto elettrico.
+        open: Tracciati e posizioni da concordare con elettricista e progettista.
         material: PVC grigio
         swatch: "#717575"
-        open: Tracciati e posizioni da concordare con elettricista e progettista.
       - id: IMP-02
         title: Riscaldamento radiante
-        zones: [Piano terra, Primo piano]
+        zones:
+          - Piano terra
+          - Primo piano
         status: Indirizzo condiviso
         intent: Impianto di riscaldamento a pavimento abbinato a pompa di calore.
         details: Coordinare massetto, isolamento, pavimentazione e temperature di esercizio.
         open: Calcolo termico, circuiti e compatibilità finiture.
       - id: IMP-03
         title: Fotovoltaico e pompa di calore
-        zones: [Intero edificio, Locale tecnico]
+        zones:
+          - Intero edificio
+          - Locale tecnico
         status: Da validare
         intent: Integrare produzione elettrica e riscaldamento efficiente.
         details: Potenza fotovoltaica indicativa 8–10 kW; scelta della pompa da dimensionare.
         open: Dimensionamento, componenti e integrazione con copertura.
       - id: IMP-04
         title: Raffrescamento
-        zones: [Intero edificio]
+        zones:
+          - Intero edificio
         status: Indirizzo condiviso
         intent: Prevedere le predisposizioni per eventuale climatizzazione successiva.
         details: Definire passaggi, scarichi e posizione delle unità con progettista.
         open: Specificare soluzione futura e predisposizioni necessarie.
       - id: IMP-05
         title: Impianto idrico e scarichi
-        zones: [Cucina, Bagni, Locale tecnico]
+        zones:
+          - Cucina
+          - Bagni
+          - Locale tecnico
         status: Da validare
         intent: Coordinare attacchi, scarichi e ingombri con mobili e sanitari.
         details: Verificare accessibilità per manutenzione; definire quote prima di chiudere pareti e pavimenti.
@@ -193,62 +251,80 @@ areas:
     title: Finiture e interni
     color: "#9986A2"
     summary: Calce, pavimenti, cucina, bagni e dettagli in legno.
-    start: 9
-    end: 11
     prerequisites: Involucro protetto, impianti e sottofondi completati.
+    phases:
+      - id: FINITURE-F01
+        title: Finiture e interni
+        start: 9
+        end: 11
+        status: Indicativo
     decisions:
       - id: FIN-01
         title: Finiture a calce
-        zones: [Piano terra, Primo piano]
+        zones:
+          - Piano terra
+          - Primo piano
         status: Indirizzo condiviso
         intent: Superfici materiche, grezze e coerenti con il carattere rurale.
         details: Valutare su AAC un ciclo compatibile a calce di spessore indicativo 3–5 mm per lato; su laterizio definire preparazione e ciclo adeguati.
+        open: Campione applicato e verifica del supporto.
         material: Calce
         swatch: "#DCD3C0"
-        open: Campione applicato e verifica del supporto.
       - id: FIN-02
         title: Pavimento piano terra
-        zones: [Piano terra, Soggiorno, Cucina]
+        zones:
+          - Piano terra
+          - Soggiorno
+          - Cucina
         status: Da decidere
         intent: Superficie cementizia continua, solo se compatibile con riscaldamento radiante.
         details: Valutare giunti, finitura, resistenza e manutenzione.
         open: Sistema, campione e stratigrafia.
       - id: FIN-03
         title: Parquet primo piano
-        zones: [Primo piano, Camere]
+        zones:
+          - Primo piano
+          - Camere
         status: Indirizzo condiviso
         intent: Legno naturale per gli ambienti al primo piano.
         details: Selezionare parquet compatibile con radiante; coordinare spessore e soglie.
+        open: Essenza, formato, posa e finitura.
         material: Legno
         swatch: "#A57C50"
-        open: Essenza, formato, posa e finitura.
       - id: FIN-04
         title: Bagni
-        zones: [Bagni]
+        zones:
+          - Bagni
         status: Indirizzo condiviso
         intent: Microcemento, supporti in muratura e piani in legno.
         details: Coordinare impermeabilizzazione, pendenze, sanitari, accessori e attacchi; verificare il ciclo nei locali umidi.
+        open: Campioni, sanitari e dettaglio delle zone bagnate.
         material: Microcemento
         swatch: "#BDB5A6"
-        open: Campioni, sanitari e dettaglio delle zone bagnate.
       - id: FIN-05
         title: Cucina integrata
-        zones: [Piano terra, Cucina]
+        zones:
+          - Piano terra
+          - Cucina
         status: Indirizzo condiviso
         intent: Cucina in muratura con materiali naturali e piani integrati.
         details: Il render è un riferimento estetico; quote, apparecchi, illuminazione e attacchi da coordinare separatamente.
-        image: cucina.jpg
         open: Layout esecutivo, materiali del piano e moduli.
+        image: cucina.jpg
       - id: FIN-06
         title: Libreria e arredi
-        zones: [Soggiorno, Camere]
+        zones:
+          - Soggiorno
+          - Camere
         status: Da validare
         intent: Libreria in legno e arredi integrati alle pareti.
         details: Coordinare geometria, illuminazione, fissaggi e ventilazione degli arredi.
         open: Sviluppo dei prospetti interni.
       - id: FIN-07
         title: Porte e camino
-        zones: [Intero edificio, Soggiorno]
+        zones:
+          - Intero edificio
+          - Soggiorno
         status: Da decidere
         intent: Porte semplici di formato standard; valutare camino su misura in materiali refrattari.
         details: Verificare quote dei vani, prescrizioni per canna fumaria e sicurezza.
@@ -257,28 +333,43 @@ areas:
     title: Esterni e paesaggio
     color: "#7E9360"
     summary: Corte, verde, pergolato, acqua e pertinenze.
-    start: 10
-    end: 12
     prerequisites: Coordinare reti esterne, quote e accessi.
+    phases:
+      - id: EST-F01
+        title: Movimenti terra e livellamento preliminare
+        start: 1
+        end: 1
+        status: Indicativo
+      - id: EST-F02
+        title: Sistemazione definitiva degli esterni
+        start: 10
+        end: 12
+        status: Indicativo
     decisions:
       - id: EST-01
         title: Sistemazione della corte
-        zones: [Esterni, Giardino]
+        zones:
+          - Esterni
+          - Giardino
         status: Da validare
         intent: Conservare il carattere rurale e integrare percorsi, aree verdi e accessi.
         details: Il concept paesaggistico è indicativo; definire quote, materiali drenanti, vegetazione e manutenzione.
-        image: paesaggio.jpg
         open: Progetto paesaggistico e dettagli.
+        image: paesaggio.jpg
       - id: EST-02
         title: Piscina e area relax
-        zones: [Esterni, Giardino]
+        zones:
+          - Esterni
+          - Giardino
         status: Da validare
         intent: Valutare inserimento paesaggistico di piscina e zona relax.
         details: Coordinare quote, materiali, reti e requisiti tecnici con il progetto degli esterni.
         open: Configurazione e verifica progettuale.
       - id: EST-03
         title: Pergolato, recinzione e parcheggio
-        zones: [Esterni, Giardino]
+        zones:
+          - Esterni
+          - Giardino
         status: Da decidere
         intent: Integrare le pertinenze con casa e paesaggio.
         details: Definire struttura, elementi ombreggianti, accessi e materiali.

@@ -1,17 +1,30 @@
 ---
 import { project, url } from '../data/project';
-const months = Array.from({length:12},(_,i)=>i+1);
+const horizon = Math.max(12,...project.areas.flatMap(a=>a.phases.map(p=>p.end)));
+const months = Array.from({length:horizon},(_,i)=>i+1);
+const columns = `grid-template-columns:repeat(${horizon},minmax(0,1fr))`;
+// Pack overlapping phases into separate lanes; nonconsecutive phases share a lane.
+const tracks = project.areas.map(area=>{
+  const lanes: number[]=[];
+  const phases = [...area.phases].sort((a,b)=>a.start-b.start||a.end-b.end).map(phase=>{
+    let lane=lanes.findIndex(end=>end<phase.start);
+    if(lane===-1)lane=lanes.length;
+    lanes[lane]=phase.end;
+    return {...phase,lane:lane+1};
+  });
+  return {area,phases,lanes:Math.max(1,lanes.length)};
+});
 ---
 <div class="gantt-wrap">
-  <div class="gantt-info"><span>Ipotesi di sequenza · 12 mesi dall'avvio</span><span>Le barre aprono le schede delle lavorazioni</span></div>
+  <div class="gantt-info"><span>Ipotesi di sequenza · {horizon} mesi dall'avvio</span><span>Le barre aprono le schede delle lavorazioni</span></div>
   <div class="gantt-scroll" tabindex="0" role="region" aria-label="Cronoprogramma, scorribile orizzontalmente">
-    <div class="gantt">
-      <div class="gantt-row month-row"><span>Macroarea</span><div class="months">{months.map(m=><span>M{m}</span>)}</div></div>
-      {project.areas.map(area=><div class="gantt-row">
+    <div class="gantt" style={`min-width:${240+horizon*45}px`}>
+      <div class="gantt-row month-row"><span>Macroarea</span><div class="months" style={columns}>{months.map(m=><span>M{m}</span>)}</div></div>
+      {tracks.map(({area,phases,lanes})=><div class="gantt-row">
         <a class="gantt-label" href={url('lavori/'+area.id+'/')}><span class="dot" style={'background:'+area.color}></span>{area.title}</a>
-        <div class="gantt-track">
-          {months.map(m=><span class="gantt-cell" aria-hidden="true"></span>)}
-          <a class="gantt-bar" style={'--bar-color:'+area.color+';grid-column:'+area.start+'/'+(area.end+1)} href={url('lavori/'+area.id+'/')} aria-label={area.title+', mesi '+area.start+'–'+area.end} title={area.title+' · mesi '+area.start+'–'+area.end}>{area.start}–{area.end}</a>
+        <div class="gantt-track" style={`${columns};grid-template-rows:repeat(${lanes},36px)`}>
+          {Array.from({length:lanes},(_,lane)=>months.map(m=><span class="gantt-cell" style={`grid-column:${m};grid-row:${lane+1}`} aria-hidden="true"></span>))}
+          {phases.map(phase=><a class="gantt-bar" style={`--bar-color:${area.color};grid-column:${phase.start}/${phase.end+1};grid-row:${phase.lane}`} href={url('lavori/'+area.id+'/')} aria-label={`${area.title}: ${phase.title}, mesi ${phase.start}–${phase.end}, ${phase.status}${phase.progress===undefined?'':`, avanzamento ${phase.progress}%`}`} title={`${phase.title} · mesi ${phase.start}–${phase.end} · ${phase.status}${phase.progress===undefined?'':` · ${phase.progress}%`}`}>{phase.start===phase.end?phase.start:`${phase.start}–${phase.end}`}</a>)}
         </div>
       </div>)}
     </div>
